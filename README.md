@@ -7,3 +7,8 @@ For example, if you want to checkout the l4's demo(clientdemo)
 - `git clone https://github.com/SamuelYang0129/ztggdemo.git`
 - `git fetch --all`
 - `git checkout -b clientdemo origin/clientdemo`
+
+# Demo branches
+
+1. Course\[Dockerfile\]: branch->dockerfiledemo `git checkout -b dockerfiledemo origin/dockerfiledemo`
+2. Course\[clients\]: branch->clientdemo `git checkout -b clientdemo origin/clientdemo`
