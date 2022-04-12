@@ -1,6 +1,6 @@
 from api.handlers.docker.docker_client_handler import DockerClientHandler
 
-image_name = "javatest:3.0"
+image_name = "dockerdemo:1.0"
 docker_handler = DockerClientHandler()
 for i in range(1, 4):
     check_method = getattr(docker_handler, "checkImageExisting{}".format(i))
@@ -9,6 +9,12 @@ for i in range(1, 4):
 
 image = docker_handler.client.images.get(image_name)
 
-log = docker_handler.client.containers.run(image, command=["10", "20"])
+# Default run docker image -> CMD as default params
+log = docker_handler.client.containers.run(image)
+
+# Default run docker image with cus parameters
+log = docker_handler.client.containers.run(
+    image, command=["Samuel", "10", "20"])
+
 
 print(log.decode("utf-8"))
