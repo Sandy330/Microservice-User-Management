@@ -1,6 +1,6 @@
 # How to use
 
-## Prepare local environment
+## Prepare local environment [Ref](https://itsromiljain.medium.com/the-best-way-to-install-node-js-npm-and-yarn-on-mac-osx-4d8a8544987a)
 1. Install nvm to install and switch node
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
@@ -22,7 +22,7 @@ npm -v # To verify the npm version, installed with node installation
 npm install -g yarn
 yarn -v # To verify yarn version
 ```
-## Initialize React project and get start
+## Initialize React project and get start [Ref](https://create-react-app.dev/docs/getting-started/)
 1. Init with yarn
 ```bash
 yarn create react-app uidemo
