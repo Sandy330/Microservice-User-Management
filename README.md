@@ -12,3 +12,4 @@ For example, if you want to checkout the l4's demo(clientdemo)
 
 1. Course\[Dockerfile\]: branch->dockerfiledemo `git checkout -b dockerfiledemo origin/dockerfiledemo`
 2. Course\[clients\]: branch->clientdemo `git checkout -b clientdemo origin/clientdemo`
+3. Course\[React UI\]: branch->uidemo `git checkout -b uidemo origin/uidemo`
