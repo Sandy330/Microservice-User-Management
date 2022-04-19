@@ -1,20 +1,28 @@
 # How to use
 Prepare venv under work directory
-## `python3 -m venv venv`
-
-
+```bash
+python3 -m venv venv
+```
 
 Activate the interpretor in project
-## `source venv/bin/activate`
+```bash 
+source venv/bin/activate
+```
 
 
 
 Install docker, kubernetes libs from pypi
-## `pip install docker kubernetes`
+```bash
+pip install docker kubernetes
+```
 or
-## `pip install -r requirement.txt`
+```bash 
+pip install -r requirement.txt
+```
 
 
 
 Run app
-## `python entrypoint.py`
+```bash
+python entrypoint.py
+```
