@@ -8,7 +8,7 @@ export default class UserCard extends React.Component {
             console.log(this.props.users)
             return (
                 <>
-                    {this.props.users &&
+                    {this.props.users && this.props.users.length>0 &&
                         this.props.users.map((user, key) => {
                             return (
                                 <Card className="card-user" key={`user-${key}`}>

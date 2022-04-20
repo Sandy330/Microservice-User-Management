@@ -2,30 +2,57 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import 'index.css';
 import UserCard from 'components/Cards/UserCard'
+// import { Button } from 'reactstrap'
 
 
 import 'bootstrap/dist/css/bootstrap.min.css';
+// import { AvForm, AvField, AvGroup, AvInput, AvFeedback, AvRadioGroup, AvRadio, AvCheckboxGroup, AvCheckbox } from 'availity-reactstrap-validation';
 
 class App extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      users: []
+    }
+  }
   componentDidMount() {
+    this.init_users()
+  }
+  init_users = () => {
+    const users = []
+    users.push({
+      "name": "Samuel",
+      "age": 30
+    })
+    users.push({
+      "name": "Zhihao",
+      "age": 22
+    })
+    this.setState({ users })
+  }
+
+  onValidSubmit = (values) => {
+    console.log(values)
+  }
+  onclick = () => {
+    // call backend service API save a user
   }
 
   render() {
-    let users = [{
-      "name": "Samuel",
-      "age": 30
-    }, {
-      "name": "Zhihao",
-      "age": 22
-    }]
     return (
       <>
+        <button onClick={() => {
+          const localUsers = this.state.users
+          localUsers.push({ "name": "zhangsan", "age": 15 })
+          this.setState({ users: localUsers })
+        }}>Add a User</button>
         <UserCard
-          users={users} />
+          users={this.state.users} />
       </>
     )
   }
 }
+
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
