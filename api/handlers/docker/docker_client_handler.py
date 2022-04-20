@@ -36,7 +36,7 @@ class DockerClientHandler:
 
     def checkImageExisting2(self, name_or_id):
 
-        return all(True for _ in filter(lambda i: name_or_id in (i["RepoTags"] or []), self.api_client.images()))
+        return any(True for _ in filter(lambda i: name_or_id in (i["RepoTags"] or []), self.api_client.images()))
 
     def checkImageExisting3(self, name):
         try:
