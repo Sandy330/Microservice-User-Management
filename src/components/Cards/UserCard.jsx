@@ -1,42 +1,68 @@
-import React from 'react';
-import { Card, CardBody } from 'reactstrap';
+import React from "react";
+import { Button, Card, CardBody, Col, Row } from "reactstrap";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faTimesCircle } from '@fortawesome/free-solid-svg-icons'
 
-export default class UserCard extends React.Component {
+class UserCard extends React.Component {
     render() {
-        console.log(this.props.users)
-        if (this.props.users !== undefined) {
-            console.log(this.props.users)
-            return (
-                <>
-                    {this.props.users && this.props.users.length>0 &&
-                        this.props.users.map((user, key) => {
-                            return (
-                                <Card className="card-user" key={`user-${key}`}>
-                                    <CardBody>
-                                        <div className="author">
-                                            <img
-                                                style={{ border: "unset", width: "48px", height: "48px" }}
-                                                alt="..."
-                                                className="avatar border-gray"
-                                                src={require("assets/img/default-avatar.png")}
-                                            />
-                                            <h5 className="title">{user.name}</h5>
-                                            <dl>
-                                                <dt style={{ textAlign: "left" }}>Age:</dt>
-                                                <dd>{user.age}</dd>
-                                            </dl>
-                                        </div>
-                                    </CardBody>
-                                </Card>
-                            )
-                        })
-                    }
-                </>
-            )
-        }
         return (
-            <>no records</>
+            <Col sm={this.props.size ? this.props.size : 6}>
+                <Card className={this.props.className}>
+                    <CardBody>
+                        <Row>
+                            <Col sm="auto" style={{ paddingRight: "10px" }}>
+                                {this.props.icon}
+                            </Col>
+                            <Col style={{ paddingLeft: "0px", paddingTop: "10px" }}>
+                                <div style={
+                                    {
+                                        textAlign: "left",
+                                        fontWeight: "500",
+                                        lineHeight: "16px",
+                                        whiteSpace: "nowrap",
+                                        overflow: "hidden",
+                                        textOverflow: "ellipsis"
+                                    }
+                                }>
+                                    {this.props.user !== undefined && this.props.user.name}
+                                </div>
+                                <div style={
+                                    {
+                                        textAlign: "left",
+                                        fontWeight: "500",
+                                        lineHeight: "16px",
+                                        whiteSpace: "nowrap",
+                                        overflow: "hidden",
+                                        textOverflow: "ellipsis"
+                                    }
+                                }>
+                                    {this.props.user !== undefined && this.props.user.age}
+                                </div>
+                                {this.props.showButton &&
+                                    <>
+                                        <hr style={{ margin: "unset" }} />
+                                        <div className="text-center">
+                                            <Button
+                                                onClick={this.props.onClick}
+                                                size="sm" color="success"
+                                                className="btn-round">
+                                                {this.props.btnText}
+                                            </Button>
+                                        </div>
+                                    </>
+                                }
+                            </Col>
+                            <Col sm="auto" className="remove-group">
+                                {this.props.removeOption &&
+                                    <FontAwesomeIcon onClick={this.props.onClickRemove} icon={faTimesCircle} />
+                                }
+                            </Col>
+                        </Row>
+                    </CardBody>
+                </Card>
+            </Col>
         )
-
     }
-} 
+}
+
+export default UserCard;
