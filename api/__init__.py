@@ -1,0 +1,62 @@
+from flask import Flask
+from flask_cors import CORS
+from flask_marshmallow import Marshmallow
+from flask_restful import Api
+
+from bson import ObjectId
+from marshmallow import fields
+
+from config import Config, DevelopmentConfig, ProductionConfig
+from api.database.mondb import MonDBHandler
+
+import logging
+from logging.handlers import RotatingFileHandler
+
+import os
+
+
+restApp = Flask(__name__)
+CORS(restApp)
+
+restApi = Api(restApp)
+
+
+def setConfig(restApp):
+    running_env = os.environ.get("RUN_ENV") or "local"
+    if running_env == "development":
+        restApp.config.from_object(DevelopmentConfig)
+    elif running_env == "production":
+        restApp.config.from_object(ProductionConfig)
+    else:
+        restApp.config.from_object(DevelopmentConfig)
+
+
+setConfig(restApp)
+
+if restApp.debug:
+    file_handler = RotatingFileHandler('logs/cst-ui-api.log', maxBytes=10240,
+                                       backupCount=10)
+    file_handler.setFormatter(logging.Formatter(
+        '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]'))
+    file_handler.setLevel(restApp.config['LOGGING_LEVEL'])
+    restApp.logger.addHandler(file_handler)
+
+    restApp.logger.setLevel(restApp.config['LOGGING_LEVEL'])
+
+db = MonDBHandler(restApp)
+# dchandler = DockerClientHandler(restApp)
+# kubeHandler = KubeClientHandler(restApp)
+
+ma = Marshmallow(restApp)
+ma.Schema.TYPE_MAPPING[ObjectId] = fields.Str()
+
+
+def add_res(curApi):
+    pass
+
+    # from api.resources.userApi import UserApi
+    # curApi.add_resource(UserApi, '{}user'.format(
+    #     restApp.config['APPLICATION_ROOT']))
+
+
+add_res(restApi)
