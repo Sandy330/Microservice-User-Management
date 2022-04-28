@@ -52,11 +52,12 @@ ma.Schema.TYPE_MAPPING[ObjectId] = fields.Str()
 
 
 def add_res(curApi):
-    pass
-
-    # from api.resources.userApi import UserApi
-    # curApi.add_resource(UserApi, '{}user'.format(
-    #     restApp.config['APPLICATION_ROOT']))
+    from api.resources.user_api import UserApi
+    curApi.add_resource(UserApi,
+                        '{}user'.format(restApp.config['APPLICATION_ROOT']),
+                        '{}user/<string:uname>'.format(
+                            restApp.config['APPLICATION_ROOT'])
+                        )
 
 
 add_res(restApi)

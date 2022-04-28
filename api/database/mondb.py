@@ -5,15 +5,14 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-CONNECT_DB = '*******'  # set database name
-
 
 class MonDBHandler():
     def __init__(self, app, col=None):
+        self.db_name = app.config["MONGO_DB_NAME"]
         mongo_url = app.config['MONGO_URL']
         logger.info("Initializing DB Handler with {}".format(mongo_url))
         self.client = MongoClient(mongo_url)
-        self.db = self.client[CONNECT_DB]
+        self.db = self.client[self.db_name]
         if col is not None:
             self.set_col(col)
 

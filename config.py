@@ -1,5 +1,3 @@
-
-from datetime import timedelta
 import os
 import logging
 
@@ -9,11 +7,17 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 class Config(object):
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'you-will-never-guess'
 
+    ZTGG_DOMAIN = "localhost"
+
+    MONGO_PORT = 55001
+    MONGO_DB_NAME = "ztgg_db"
+    MONGO_URL = 'mongodb://{}:{}/'.format(ZTGG_DOMAIN, MONGO_PORT)
+
     DEBUG = True
     LOGGING_LEVEL = logging.DEBUG
 
     ABC = "abc"
-    MONGO_URL = ""
+    APPLICATION_ROOT = '/ztgg-backend-api/v1/'
 
     # JWT Part
     # JWT_AUTH_HEADER_PREFIX = 'CST_TOKEN'
