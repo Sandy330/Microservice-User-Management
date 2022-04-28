@@ -1,5 +1,4 @@
 import abc
-import json
 import logging
 from api import db, restApp
 from api.utils.class_utils import getSchemaCls
