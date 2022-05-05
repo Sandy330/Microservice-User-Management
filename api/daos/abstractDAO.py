@@ -15,8 +15,6 @@ logger = logging.getLogger(__name__)
 class AbstractDAO(abc.ABC):
     def __init__(self, col, db_client=None):
         self.db = db_client if db_client else db
-        logger.info("Initial {} with {}".format(
-            col, restApp.config['MONGO_URL']))
         self.col = col
         self.schema_cls = getSchemaCls(col)
         self.resource_schema = self.schema_cls()
