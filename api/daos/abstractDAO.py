@@ -79,7 +79,7 @@ class AbstractDAO(abc.ABC):
     def insertOneResource(self, res, selector):
         find_res = self.findAllResources(selector)
 
-        if len(find_res) <= 0 or len(find_res) <= 0:
+        if find_res is None or len(find_res) <= 0:
             now = current_milli_time()
             res["createdInMS"] = now
             res["updatedInMS"] = now
@@ -87,8 +87,8 @@ class AbstractDAO(abc.ABC):
 
             res["createdBy"] = res["createdBy"] if "createdBy" in res else restApp.config['DEFAULT_CREATOR']
             res["updatedBy"] = res["updatedBy"] if "updatedBy" in res else restApp.config['DEFAULT_CREATOR']
+
             print("Insert a resource of {} with payload".format(self.col))
-            # self.col, json.dumps(res)))
             return self.db.create_one(self.col, res).inserted_id
         else:
             return 0

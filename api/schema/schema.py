@@ -5,7 +5,7 @@ from marshmallow import fields
 class UserSchema(ma.Schema):
     class Meta:
         fields = ["_id",
-                  "uid",
+                  "id",
                   "name",
                   "age",
                   "createdInMS",
@@ -14,7 +14,7 @@ class UserSchema(ma.Schema):
                   "updatedBy"]
 
     _id = fields.Str(required=True)
-    uid = fields.Str(required=True)
+    id = fields.Str(required=True)
     name = fields.Str(required=True)
     age = fields.Int(required=True, default=18)
 

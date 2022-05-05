@@ -92,6 +92,10 @@ def measure_elapsed(f):
     return wrapper
 
 
+def verify_field_in_res(fields, res):
+    return all([True if f in res else False for f in fields])
+
+
 def helper(kvs, last_k, k, v):
     if type(v) is not dict:
         kvs.append(str(last_k)+"."+str(k)+"="+str(v))

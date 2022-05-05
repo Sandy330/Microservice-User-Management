@@ -10,7 +10,7 @@ class Config(object):
     ZTGG_DOMAIN = "localhost"
 
     MONGO_PORT = 55001
-    MONGO_DB_NAME = "ztgg_db"
+    MONGO_DB_NAME = "ztgg_demo_db"
     MONGO_URL = 'mongodb://{}:{}/'.format(ZTGG_DOMAIN, MONGO_PORT)
 
     DEBUG = True
@@ -18,6 +18,8 @@ class Config(object):
 
     ABC = "abc"
     APPLICATION_ROOT = '/ztgg-backend-api/v1/'
+
+    DEFAULT_CREATOR="App_Admin"
 
     # JWT Part
     # JWT_AUTH_HEADER_PREFIX = 'CST_TOKEN'

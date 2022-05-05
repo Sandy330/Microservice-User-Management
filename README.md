@@ -25,3 +25,12 @@ Run flask app
 source startup.env
 flask run
 ```
+
+Each time you get in project VS code(IDE), need to pull the latest code, activate venv and app_env, install the latest dependencies added by peer
+```bash
+git pull
+source venv/bin/activate
+pip install -r requirements.txt
+source startup.env
+flask run
+```
