@@ -61,5 +61,5 @@ class MonDBHandler():
     def get_mongodb_client(self):
         return self.client
 
-    def get_db_name(self):
-        return CONNECT_DB
+    # def get_db_name(self):
+    #     return CONNECT_DB

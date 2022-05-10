@@ -14,7 +14,9 @@ class UserApi(Resource):
 
     def post(self):
         api_key = request.headers.get("api_key")
+
         user = request.get_json()
+
         need_verified_fields = ["name", "age"]
         if not verify_field_in_res(need_verified_fields, user):
             return {"rep_code": HTTPStatus.METHOD_NOT_ALLOWED, "msg": "Please provide {} fields in payload".format(need_verified_fields)}, int(HTTPStatus.METHOD_NOT_ALLOWED)
@@ -28,6 +30,6 @@ class UserApi(Resource):
         }
         ret = u_dao.insertOneResource(user, selector)
         if type(ret) is int and ret == 0:
-            return {"rep_code": HTTPStatus.METHOD_NOT_ALLOWED, "msg": "The user[{}] is duplicated".format(user)}, int(HTTPStatus.METHOD_NOT_ALLOWED)
+            return {"rep_code": HTTPStatus.CONFLICT, "msg": "The user[{}] is duplicated".format(user)}, int(HTTPStatus.CONFLICT)
 
         return {"rep_code": HTTPStatus.CREATED, "msg": "The user[{}] is created successfully".format(user)}, int(HTTPStatus.CREATED)
