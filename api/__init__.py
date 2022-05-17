@@ -30,6 +30,8 @@ def setConfig(restApp):
     else:
         restApp.config.from_object(DevelopmentConfig)
 
+    os.makedirs(os.path.join("logs"), exist_ok=True)
+
 
 setConfig(restApp)
 
