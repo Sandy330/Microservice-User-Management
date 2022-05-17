@@ -31,6 +31,8 @@ class Config(object):
 
 class DevelopmentConfig(Config):
     ABC = "abc_dev"
+    ZTGG_DOMAIN = "ztgg_mongo"
+    MONGO_PORT = 27017
 
 
 class ProductionConfig(Config):
