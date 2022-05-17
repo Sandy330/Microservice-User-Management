@@ -7,15 +7,17 @@ import { faUser, faPlus } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import AddUserModal from 'components/Modals/AddUserModal'
 import DeleteResourceModal from 'components/Modals/DeleteResourceModal'
+import UserAPI from "apis/UserAPI"
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 class App extends React.Component {
+  user_api = new UserAPI()
   constructor(props) {
     super(props);
     this.state = {
       users: [],
-      curUser: '',
+      curUser: { id: 0, name: '' },
       isAddUserModalOpen: false,
       isRemoveUserModalOpen: false
     }
@@ -24,36 +26,53 @@ class App extends React.Component {
     this.init_users()
   }
   init_users = () => {
-    const users = []
-    users.push({
-      "name": "Samuel",
-      "age": 30
+    this.user_api.load_users().then((users) => {
+      this.setState({ users })
     })
-    users.push({
-      "name": "Zhihao",
-      "age": 22
-    })
-    this.setState({ users })
+    // const users = []
+    // users.push({
+    //   "name": "Samuel",
+    //   "age": 30
+    // })
+    // users.push({
+    //   "name": "Zhihao",
+    //   "age": 22
+    // })
+    // this.setState({ users })
   }
+
+  // addUser = (payload) => {
+  //   let curUsers = this.state.users
+  //   curUsers.push(payload)
+  //   this.setState({ users: curUsers })
+  // }
 
   addUser = (payload) => {
-    let curUsers = this.state.users
-    curUsers.push(payload)
-    this.setState({ users: curUsers })
+    this.user_api.add_user(payload).then(() => {
+      this.init_users();
+    })
   }
 
-  removeUser = (curUserName) => {
-    console.log(curUserName + " will be removed")
-    if (this.state.users.length !== undefined) {
-      let curUsers = this.state.users.filter((u) => {
-        return u.name !== curUserName
-      })
-      this.setState({
-        isRemoveUserModalOpen: false,
-        users: curUsers
-      })
-    }
+  // removeUser = (curUserName) => {
+  //   console.log(curUserName + " will be removed")
+  //   if (this.state.users.length !== undefined) {
+  //     let curUsers = this.state.users.filter((u) => {
+  //       return u.name !== curUserName
+  //     })
+  //     this.setState({
+  //       isRemoveUserModalOpen: false,
+  //       users: curUsers
+  //     })
+  //   }
+  // }
+
+  removeUser = (uid) => {
+    console.log(uid)
+    this.user_api.delete_user(uid).then(() => {
+      this.init_users();
+    })
   }
+
 
   render() {
     return (
@@ -87,16 +106,16 @@ class App extends React.Component {
                 user={user}
                 showButton={false}
                 onClickRemove={() => {
-                  this.setState({ curUser: user.name, isRemoveUserModalOpen: true })
+                  this.setState({ curUser: { name: user.name, id: user.id }, isRemoveUserModalOpen: true })
                 }}
               />
             )
           })}
           <DeleteResourceModal
-            resource={this.state.curUser}
+            resource={this.state.curUser.name}
             isOpen={this.state.isRemoveUserModalOpen}
-            close={() => { this.setState({ isRemoveUserModalOpen: false, curUser: '' }) }}
-            handleDelete={() => this.removeUser(this.state.curUser)}
+            close={() => { this.setState({ isRemoveUserModalOpen: false, curUser: { name: '', id: 0 } }) }}
+            handleDelete={() => this.removeUser(this.state.curUser.id)}
           />
 
           <AddUserModal
