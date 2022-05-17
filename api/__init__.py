@@ -14,7 +14,7 @@ from logging.handlers import RotatingFileHandler
 
 import os
 
-
+logger = logging.getLogger(__name__)
 restApp = Flask(__name__)
 CORS(restApp)
 
@@ -23,6 +23,7 @@ restApi = Api(restApp)
 
 def setConfig(restApp):
     running_env = os.environ.get("RUN_ENV") or "local"
+    logger.info("The env is set as {}".format(running_env))
     if running_env == "development":
         restApp.config.from_object(DevelopmentConfig)
     elif running_env == "production":
