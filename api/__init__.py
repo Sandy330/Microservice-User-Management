@@ -7,7 +7,6 @@ from bson import ObjectId
 from marshmallow import fields
 
 from config import Config, DevelopmentConfig, ProductionConfig
-from api.database.mondb import MonDBHandler
 
 import logging
 from logging.handlers import RotatingFileHandler
@@ -46,6 +45,7 @@ if restApp.debug:
 
     restApp.logger.setLevel(restApp.config['LOGGING_LEVEL'])
 
+from api.database.mondb import MonDBHandler
 db = MonDBHandler(restApp)
 # dchandler = DockerClientHandler(restApp)
 # kubeHandler = KubeClientHandler(restApp)
