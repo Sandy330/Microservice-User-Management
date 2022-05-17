@@ -2,15 +2,19 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import 'index.css';
 import UserCard from 'components/Cards/UserCard'
+import { createBrowserHistory } from "history";
 import { Row } from "reactstrap";
 import { faUser, faPlus } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import AddUserModal from 'components/Modals/AddUserModal'
 import DeleteResourceModal from 'components/Modals/DeleteResourceModal'
 import UserAPI from "apis/UserAPI"
+import { Switch, Route, Router, Redirect } from "react-router-dom";
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 
+
+const hist = createBrowserHistory();
 class App extends React.Component {
   user_api = new UserAPI()
   constructor(props) {
@@ -132,5 +136,11 @@ class App extends React.Component {
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <App />
+  <Router history={hist}>
+    <Switch>
+      <Route path="/ztgg" render={props => <App {...props} />} />
+      <Route path="/ztgg/home" render={props => <App {...props} />} />
+      <Redirect to="/ztgg/home" />
+    </Switch>
+  </Router>
 );
