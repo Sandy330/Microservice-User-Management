@@ -27,7 +27,6 @@ class App extends React.Component {
   }
   init_users = () => {
     this.user_api.load_users().then((users) => {
-      console.log("There are users in db " + users)
       this.setState({ users })
     })
     // const users = []
@@ -96,7 +95,7 @@ class App extends React.Component {
           />
         </Row>
         <Row>
-          {this.state.users && this.state.users.map((user, key) => {
+          {this.state.users.map((user, key) => {
             return (
               <UserCard
                 key={`UserCard-` + key}
