@@ -14,7 +14,7 @@ class UserSchema(ma.Schema):
                   "updatedBy"]
 
     _id = fields.Str(required=True)
-    id = fields.Str(required=True)
+    id = fields.Int(required=True)
     name = fields.Str(required=True)
     age = fields.Int(required=True, default=18)
 

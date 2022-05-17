@@ -56,6 +56,8 @@ def add_res(curApi):
     curApi.add_resource(UserApi,
                         '{}user'.format(restApp.config['APPLICATION_ROOT']),
                         '{}user/<string:uname>'.format(
+                            restApp.config['APPLICATION_ROOT']),
+                        '{}user/<int:id>'.format(
                             restApp.config['APPLICATION_ROOT'])
                         )
 

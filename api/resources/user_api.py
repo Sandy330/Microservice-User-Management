@@ -12,6 +12,20 @@ class UserApi(Resource):
         u_dao = UserDAO()
         return u_dao.findAllResources({"name": get_ignorecase_regex(uname)})
 
+    def delete(self, id=None):
+        from api.daos.userDAO import UserDAO
+        u_dao = UserDAO()
+
+        del_selector = {"id": int(id)}
+        users = u_dao.findAllResources(del_selector)
+
+        if users is None or len(users) <= 0:
+            return {"rep_code": HTTPStatus.CONFLICT, "msg": "There is no user with [{}] on file".format(id)}, int(HTTPStatus.CONFLICT)
+        ret = u_dao.deleteResourcesBySelector(del_selector)
+        if ret is None:
+            return {"rep_code": HTTPStatus.CONFLICT, "msg": "Delete unsuccessfully, there would be no user with [{}] on file".format(id)}, int(HTTPStatus.CONFLICT)
+        return {"rep_code": HTTPStatus.OK, "msg": "The user has been deleted successfully"}, int(HTTPStatus.OK)
+
     def post(self):
         api_key = request.headers.get("api_key")
 
