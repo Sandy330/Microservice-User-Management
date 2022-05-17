@@ -33,6 +33,7 @@ class DevelopmentConfig(Config):
     ABC = "abc_dev"
     ZTGG_DOMAIN = "ztgg_mongo"
     MONGO_PORT = 27017
+    MONGO_URL = 'mongodb://{}:{}/'.format(ZTGG_DOMAIN, MONGO_PORT)
 
 
 class ProductionConfig(Config):
