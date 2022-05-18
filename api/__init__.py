@@ -28,7 +28,7 @@ def setConfig(restApp):
     elif running_env == "production":
         restApp.config.from_object(ProductionConfig)
     else:
-        restApp.config.from_object(DevelopmentConfig)
+        restApp.config.from_object(Config)
 
     os.makedirs(os.path.join("logs"), exist_ok=True)
 
