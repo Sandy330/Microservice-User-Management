@@ -8,6 +8,7 @@ class UserSchema(ma.Schema):
                   "id",
                   "name",
                   "age",
+                  "emails",
                   "createdInMS",
                   "updatedInMS",
                   "createdBy",
@@ -17,6 +18,7 @@ class UserSchema(ma.Schema):
     id = fields.Int(required=True)
     name = fields.Str(required=True)
     age = fields.Int(required=True, default=18)
+    emails = fields.List(fields.Str,required=True,default=[])
 
     # Audit
     createdInMS = fields.Int(required=True)
