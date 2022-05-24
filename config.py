@@ -1,5 +1,6 @@
 import os
 import logging
+import socket
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 
@@ -31,8 +32,8 @@ class Config(object):
 
 class DevelopmentConfig(Config):
     ABC = "abc_dev"
-    ZTGG_DOMAIN = "10.0.0.76"
-    MONGO_PORT = 55001
+    ZTGG_DOMAIN = socket.gethostname()
+    MONGO_PORT = 30001
     MONGO_URL = 'mongodb://{}:{}/'.format(ZTGG_DOMAIN, MONGO_PORT)
 
 
