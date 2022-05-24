@@ -14,3 +14,4 @@ For example, if you want to checkout the l4's demo(clientdemo)
 2. Course\[clients\]: branch->clientdemo `git checkout -b clientdemo origin/clientdemo`
 3. Course\[React UI\]: branch->uidemo `git checkout -b uidemo origin/uidemo`
 4. Course\[Flask RESTful backend\]: branch->flaskdemo `git checkout -b flaskdemo origin/flaskdemo`
+5. Course\[k8s Integration\]: branch->k8sdemo `git checkout -b k8sdemo origin/k8sdemo`
