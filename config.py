@@ -8,7 +8,7 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 class Config(object):
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'you-will-never-guess'
 
-    ZTGG_DOMAIN = "localhost"
+    ZTGG_DOMAIN = socket.gethostname()
 
     MONGO_PORT = 55001
     MONGO_DB_NAME = "ztgg_demo_db"
@@ -32,7 +32,7 @@ class Config(object):
 
 class DevelopmentConfig(Config):
     ABC = "abc_dev"
-    ZTGG_DOMAIN = socket.gethostname()
+    ZTGG_DOMAIN = os.environ.get('ZTGG_DOMAIN')
     MONGO_PORT = 30001
     MONGO_URL = 'mongodb://{}:{}/'.format(ZTGG_DOMAIN, MONGO_PORT)
 
