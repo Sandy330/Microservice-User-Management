@@ -14,5 +14,5 @@ pip install -r requirements.txt
 
 export FLASK_APP=entrypoint.py
 export FLASK_ENV=development
-export RUN_ENV=development
+
 flask run --host=0.0.0.0 --port=5000
