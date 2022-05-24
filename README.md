@@ -1,16 +1,22 @@
 # How to use
+Change all XXX_DOMAIN in yaml under base
+```bash
+vim base/ui/ui-deployment.yaml
+```
+change the BACKEND_DOMAIN's value with YOUR_IP_ADDRESS
+```bash
+vim base/backend/backend-deployment.yaml
+```
+change the ZTGG_DOMAIN's value with YOUR_IP_ADDRESS
 
-The code snapshots are organized in multiple branches where every branch represents a course section.
 
-For example, if you want to checkout the l4's demo(clientdemo)
 
-- `git clone https://github.com/SamuelYang0129/ztggdemo.git`
-- `git fetch --all`
-- `git checkout -b clientdemo origin/clientdemo`
+Kustomization merged yaml file into ztggdemo.yaml
+```bash
+kubectl kustomize base > ztggdemo.yaml
+```
 
-# Demo branches
-
-1. Course\[Dockerfile\]: branch->dockerfiledemo `git checkout -b dockerfiledemo origin/dockerfiledemo`
-2. Course\[clients\]: branch->clientdemo `git checkout -b clientdemo origin/clientdemo`
-3. Course\[React UI\]: branch->uidemo `git checkout -b uidemo origin/uidemo`
-4. Course\[Flask RESTful backend\]: branch->flaskdemo `git checkout -b flaskdemo origin/flaskdemo`
+Apply all resources with ztggdemo.yaml
+```bash
+kubectl apply -f ztggdemo.yaml
+```
