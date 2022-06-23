@@ -5,6 +5,7 @@ The code snapshots are organized in multiple branches where every branch represe
 For example, if you want to checkout the l4's demo(clientdemo)
 
 - `git clone https://github.com/SamuelYang0129/ztggdemo.git`
+- `cd ztggdemo`
 - `git fetch --all`
 - `git checkout -b clientdemo origin/clientdemo`
 
