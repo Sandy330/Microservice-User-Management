@@ -30,52 +30,53 @@ class App extends React.Component {
     this.init_users()
   }
   init_users = () => {
-    this.user_api.load_users().then((users) => {
-      this.setState({ users })
+    // this.user_api.load_users().then((users) => {
+    //   this.setState({ users })
+    // })
+    const users = []
+    users.push({
+      "id": 1,
+      "name": "Samuel",
+      "age": 30
     })
-    // const users = []
-    // users.push({
-    //   "name": "Samuel",
-    //   "age": 30
-    // })
-    // users.push({
-    //   "name": "Zhihao",
-    //   "age": 22
-    // })
-    // this.setState({ users })
+    users.push({
+      "id": 2,
+      "name": "Zhihao",
+      "age": 22
+    })
+    this.setState({ users })
+  }
+
+  addUser = (payload) => {
+    let curUsers = this.state.users
+    curUsers.push(payload)
+    this.setState({ users: curUsers })
   }
 
   // addUser = (payload) => {
-  //   let curUsers = this.state.users
-  //   curUsers.push(payload)
-  //   this.setState({ users: curUsers })
-  // }
-
-  addUser = (payload) => {
-    this.user_api.add_user(payload).then(() => {
-      this.init_users();
-    })
-  }
-
-  // removeUser = (curUserName) => {
-  //   console.log(curUserName + " will be removed")
-  //   if (this.state.users.length !== undefined) {
-  //     let curUsers = this.state.users.filter((u) => {
-  //       return u.name !== curUserName
-  //     })
-  //     this.setState({
-  //       isRemoveUserModalOpen: false,
-  //       users: curUsers
-  //     })
-  //   }
+  //   this.user_api.add_user(payload).then(() => {
+  //     this.init_users();
+  //   })
   // }
 
   removeUser = (uid) => {
-    console.log(uid)
-    this.user_api.delete_user(uid).then(() => {
-      this.init_users();
-    })
+    if (this.state.users.length !== undefined) {
+      let curUsers = this.state.users.filter((u) => {
+        return u.id !== uid
+      })
+      this.setState({
+        isRemoveUserModalOpen: false,
+        users: curUsers
+      })
+    }
   }
+
+  // removeUser = (uid) => {
+  //   console.log(uid)
+  //   this.user_api.delete_user(uid).then(() => {
+  //     this.init_users();
+  //   })
+  // }
 
 
   render() {

@@ -10,8 +10,13 @@ export default class AddUserModal extends React.Component {
         }
     }
 
+    getRandomInt = (max) => {
+        return Math.floor(Math.random() * max);
+    }
+
     handleValidSubmit = (event, values) => {
         const { payload } = values
+        payload.id = this.getRandomInt(100)
         if (typeof this.props.addUser === "function")
             this.props.addUser(payload)
 
@@ -40,7 +45,7 @@ export default class AddUserModal extends React.Component {
                             validate={{
                                 required: { value: true, errorMessage: 'Please enter a name' },
                                 pattern: { value: '^[A-Za-z]+$', errorMessage: 'Your name must be composed only with letter' },
-                                minLength: { value: 6, errorMessage: 'Your name must be between 6 and 16 characters' },
+                                minLength: { value: 4, errorMessage: 'Your name must be between 6 and 16 characters' },
                                 maxLength: { value: 16, errorMessage: 'Your name must be between 6 and 16 characters' }
                             }}
                         />
