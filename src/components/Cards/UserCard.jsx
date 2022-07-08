@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, Card, CardBody, Col, Row } from "reactstrap";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faTimesCircle } from '@fortawesome/free-solid-svg-icons'
+import { faTimesCircle, faEdit } from '@fortawesome/free-solid-svg-icons'
 
 class UserCard extends React.Component {
     render() {
@@ -54,7 +54,11 @@ class UserCard extends React.Component {
                             </Col>
                             <Col sm="auto" className="remove-group">
                                 {this.props.removeOption &&
-                                    <FontAwesomeIcon onClick={this.props.onClickRemove} icon={faTimesCircle} />
+                                    <>
+                                        <FontAwesomeIcon onClick={this.props.onClickEdit} icon={faEdit} />
+                                        <FontAwesomeIcon onClick={this.props.onClickRemove} icon={faTimesCircle} />
+                                    </>
+
                                 }
                             </Col>
                         </Row>
@@ -62,6 +66,12 @@ class UserCard extends React.Component {
                 </Card>
             </Col>
         )
+    }
+}
+
+export class U1 extends React.Component {
+    render() {
+        return (<p>aaaaa</p>)
     }
 }
 

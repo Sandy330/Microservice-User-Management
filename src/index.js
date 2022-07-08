@@ -7,6 +7,7 @@ import { Row } from "reactstrap";
 import { faUser, faPlus } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import AddUserModal from 'components/Modals/AddUserModal'
+import EditUserModal from 'components/Modals/EditUserModal'
 import DeleteResourceModal from 'components/Modals/DeleteResourceModal'
 import UserAPI from "apis/UserAPI"
 import { Switch, Route, Router, Redirect } from "react-router-dom";
@@ -23,61 +24,78 @@ class App extends React.Component {
       users: [],
       curUser: { id: 0, name: '' },
       isAddUserModalOpen: false,
-      isRemoveUserModalOpen: false
+      isRemoveUserModalOpen: false,
+      isEditUserModalOpen: false,
     }
   }
   componentDidMount() {
     this.init_users()
   }
   init_users = () => {
-    // this.user_api.load_users().then((users) => {
-    //   this.setState({ users })
+    this.user_api.load_users().then((users) => {
+      this.setState({ users })
+    })
+    // const users = []
+    // users.push({
+    //   "id": 1,
+    //   "name": "Samuel",
+    //   "age": 30
     // })
-    const users = []
-    users.push({
-      "id": 1,
-      "name": "Samuel",
-      "age": 30
-    })
-    users.push({
-      "id": 2,
-      "name": "Zhihao",
-      "age": 22
-    })
-    this.setState({ users })
-  }
-
-  addUser = (payload) => {
-    let curUsers = this.state.users
-    curUsers.push(payload)
-    this.setState({ users: curUsers })
+    // users.push({
+    //   "id": 2,
+    //   "name": "Zhihao",
+    //   "age": 22
+    // })
+    // this.setState({ users })
   }
 
   // addUser = (payload) => {
-  //   this.user_api.add_user(payload).then(() => {
-  //     this.init_users();
-  //   })
+  //   let curUsers = this.state.users
+  //   curUsers.push(payload)
+  //   this.setState({ users: curUsers })
   // }
 
-  removeUser = (uid) => {
-    if (this.state.users.length !== undefined) {
-      let curUsers = this.state.users.filter((u) => {
-        return u.id !== uid
+  addUser = (payload) => {
+    this.user_api.add_user(payload).then(() => {
+      this.init_users();
+    })
+  }
+
+  // removeUser = (uid) => {
+  //   if (this.state.users !== undefined && this.state.users.length > 0) {
+  //     let curUsers = this.state.users.filter((u) => {
+  //       return u.id !== uid
+  //     })
+  //     this.setState({
+  //       isRemoveUserModalOpen: false,
+  //       users: curUsers
+  //     })
+  //   }
+  // }
+
+  editUser = (user) => {
+    if (this.state.users !== undefined && this.state.users.length > 0) {
+      let newUsers = this.state.users.map((u, k) => {
+        if (u.id === user.id) {
+          u.name = user.name
+          u.age = user.age
+        }
+        return u
       })
+
       this.setState({
-        isRemoveUserModalOpen: false,
-        users: curUsers
+        isEditUserModalOpen: false,
+        users: newUsers
       })
     }
   }
 
-  // removeUser = (uid) => {
-  //   console.log(uid)
-  //   this.user_api.delete_user(uid).then(() => {
-  //     this.init_users();
-  //   })
-  // }
-
+  removeUser = (uid) => {
+    console.log(uid)
+    this.user_api.delete_user(uid).then(() => {
+      this.init_users();
+    })
+  }
 
   render() {
     return (
@@ -111,7 +129,10 @@ class App extends React.Component {
                 user={user}
                 showButton={false}
                 onClickRemove={() => {
-                  this.setState({ curUser: { name: user.name, id: user.id }, isRemoveUserModalOpen: true })
+                  this.setState({ curUser: { name: user.name, id: user.id, age: user.age }, isRemoveUserModalOpen: true })
+                }}
+                onClickEdit={() => {
+                  this.setState({ curUser: { name: user.name, id: user.id, age: user.age }, isEditUserModalOpen: true })
                 }}
               />
             )
@@ -128,6 +149,13 @@ class App extends React.Component {
             close={() => { this.setState({ isAddUserModalOpen: false }) }}
             btnText="Create"
             addUser={this.addUser}
+          />
+          <EditUserModal
+            isOpen={this.state.isEditUserModalOpen}
+            close={() => { this.setState({ isEditUserModalOpen: false }) }}
+            btnText="Modify"
+            user={this.state.curUser}
+            editUser={this.editUser}
           />
         </Row>
       </>
