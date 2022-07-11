@@ -32,3 +32,13 @@ yarn start
 ```bash
 npm init react-app uidemo
 ```
+
+## Start this project using
+1. Install dependencies(install all dependencies in package.json)
+```bash
+yarn install
+```
+2. Start ui demo in development mode
+```bash
+yarn start
+```
