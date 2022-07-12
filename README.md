@@ -11,12 +11,12 @@ source venv/bin/activate
 
 Install dependencies from pypi
 ```bash 
-pip install -r requirement.txt
+pip install -r requirements.txt
 ```
 
 Start mongo db docker container
 ```bash 
-docker run -d -p 55001:27017 -v /your_host_machine_dir:/data/db --hostname ztgg_mongo  --name=ztgg_mongo mongo
+docker run -d -p 30001:27017 -v /your_host_machine_dir:/data/db --hostname ztgg_mongo  --name=ztgg_mongo mongo
 ```
 
 
