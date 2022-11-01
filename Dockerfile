@@ -14,4 +14,4 @@ COPY ./deploy.sh ${PROJ_WS}/deploy.sh
 
 EXPOSE 5000
 
-CMD ["sh","deploy.sh"]
+ENTRYPOINT ["sh","deploy.sh"]
