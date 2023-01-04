@@ -1,9 +1,9 @@
-FROM openjdk
-ENV APP_DIR /usr/src/myapp
+FROM python:3
+ENV APP_DIR = /usr/src/myapp
 
-COPY ./Main.java ${APP_DIR}/Main.java
+COPY ./Main.py ${APP_DIR}/Main.py
 WORKDIR ${APP_DIR}
-RUN javac Main.java
+# RUN python3 Main.py
 
-ENTRYPOINT ["java","Main"]
-CMD ["World","100","200"]
+ENTRYPOINT ["python3","Main.py","100","200"]
+# CMD ["100","200"]
