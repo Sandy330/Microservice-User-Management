@@ -1,5 +1,5 @@
 from api.handlers.docker.docker_client_handler import DockerClientHandler
-
+from api.handlers.kubernetes.kube_client_handler import KubeClientHandler
 image_name = "dockerdemo:1.0"
 docker_handler = DockerClientHandler()
 for i in range(1, 4):
@@ -18,3 +18,5 @@ log = docker_handler.client.containers.run(
 
 
 print(log.decode("utf-8"))
+
+k8s_handler = KubeClientHandler()

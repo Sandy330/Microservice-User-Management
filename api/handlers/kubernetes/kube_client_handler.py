@@ -4,6 +4,9 @@ from kubernetes.stream import stream
 from kubernetes.watch import Watch
 from api.utils import current_milli_time
 
+from os import path
+
+import yaml
 import logging
 import time
 
@@ -68,6 +71,13 @@ class KubeClientHandler():
         #                        stderr=True, stdin=True,
         #                        stdout=True, tty=False)
         return exec_response
+    def create_deployment(self, filename):
+        with open(path.join(path.dirname(__file__), filename)) as f:
+            dep = yaml.safe_load(f)
+            k8s_apps_v1 = client.AppsV1Api()
+            resp = k8s_apps_v1.create_namespaced_deployment(
+                body=dep, namespace="default")
+            print("Deployment created. status='%s'" % resp.metadata.name)
 
     def delete_deployment(self, pod_name):
         try:
