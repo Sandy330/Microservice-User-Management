@@ -5,5 +5,5 @@ COPY ./Main.py ${APP_DIR}/Main.py
 WORKDIR ${APP_DIR}
 # RUN python3 Main.py
 
-ENTRYPOINT ["python3","Main.py","100","200"]
-# CMD ["100","200"]
+ENTRYPOINT ["python3","Main.py","Pussio"]
+CMD ["100","200"]
