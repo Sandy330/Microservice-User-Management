@@ -14,7 +14,7 @@ log = docker_handler.client.containers.run(image)
 
 # Default run docker image with cus parameters
 log = docker_handler.client.containers.run(
-    image, command=["Samuel", "10", "20"])
+    image, command=[ "10", "20"])
 
 
 print(log.decode("utf-8"))
