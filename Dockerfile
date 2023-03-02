@@ -1,9 +1,12 @@
-FROM python:3
+FROM openjdk
 ENV APP_DIR = /usr/src/myapp
 
-COPY ./Main.py ${APP_DIR}/Main.py
+COPY ./Main.java ${APP_DIR}/Main.java
 WORKDIR ${APP_DIR}
-# RUN python3 Main.py
 
-ENTRYPOINT ["python3","Main.py","Pussio"]
-CMD ["100","200"]
+RUN sleep 5
+
+RUN javac Main.java
+
+ENTRYPOINT ["java","Main"]
+CMD ["Samuel","10","20"]
