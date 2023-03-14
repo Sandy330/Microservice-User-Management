@@ -12,7 +12,6 @@ import logging
 from logging.handlers import RotatingFileHandler
 
 import os
-
 logger = logging.getLogger(__name__)
 restApp = Flask(__name__)
 CORS(restApp)

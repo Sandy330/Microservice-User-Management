@@ -47,3 +47,5 @@ class UserApi(Resource):
             return {"rep_code": HTTPStatus.CONFLICT, "msg": "The user[{}] is duplicated".format(user)}, int(HTTPStatus.CONFLICT)
 
         return {"rep_code": HTTPStatus.CREATED, "msg": "The user[{}] is created successfully".format(user)}, int(HTTPStatus.CREATED)
+    def patch(self):
+        pass
