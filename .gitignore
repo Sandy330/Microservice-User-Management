@@ -27,5 +27,3 @@ yarn-error.log*
 __pycache__
 logs/
 
-yarn.lock
-
