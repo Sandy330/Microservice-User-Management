@@ -33,7 +33,7 @@ class Config(object):
 class DevelopmentConfig(Config):
     ABC = "abc_dev"
     ZTGG_DOMAIN = os.environ.get('ZTGG_DOMAIN')
-    MONGO_PORT = 30001
+    MONGO_PORT = os.environ.get('DB_PORT') or 30001
     MONGO_URL = 'mongodb://{}:{}/'.format(ZTGG_DOMAIN, MONGO_PORT)
 
 
