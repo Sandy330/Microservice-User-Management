@@ -11,6 +11,8 @@ cd $REACT_APP_WS
 git fetch --all
 git checkout -b $DEMO_NAME origin/$DEMO_NAME
 
+echo "Starting"
+
 yarn config set "strict-ssl" false -g
 yarn config set network-timeout 600000 -g
 
