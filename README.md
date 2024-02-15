@@ -2,7 +2,7 @@
 
 Get into this directory
 `docker build -t dockerfiledemo:1.0 .`
-
+标签参数后面的 . 代表docker build image 时从当前文件路径寻找dockerfile
 
 
 Use default entrypoint + cmd in dockerfile
